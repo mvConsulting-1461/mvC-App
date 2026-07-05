@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>mv Consulting — Project Management</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body>
+<div id="app">
+  
+  <!-- ── SIDEBAR OVERLAY (Mobile) ── -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- ── Sidebar ─────────────────────────────────── -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">mv Consulting</span>
+      </div>
+      <button id="sidebar-close" class="icon-btn" onclick="toggleSidebar()" aria-label="Close sidebar">✕</button>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-label" data-i18n="nav.views">Views</span>
+      <button class="nav-item active" data-view="kanban">
+        <span class="nav-icon">⊞</span><span class="nav-text" data-i18n="nav.kanban">Projects</span>
+      </button>
+      <button class="nav-item" data-view="financials">
+        <span class="nav-icon">💰</span><span class="nav-text">Financials</span>
+      </button>
+      <button class="nav-item" data-view="documents">
+        <span class="nav-icon">📁</span><span class="nav-text">Documents</span>
+      </button>
+      <button class="nav-item" data-view="calendar">
+        <span class="nav-icon">📅</span><span class="nav-text" data-i18n="nav.calendar">Calendar</span>
+      </button>
+      <button class="nav-item" data-view="eisenhower">
+        <span class="nav-icon">⊟</span><span class="nav-text" data-i18n="nav.matrix">Matrix</span>
+      </button>
+      <button class="nav-item" data-view="dashboard">
+        <span class="nav-icon">◉</span><span class="nav-text" data-i18n="nav.dashboard">Dashboard</span>
+      </button>
+    </nav>
+    <div class="sidebar-section">
+      <div class="sidebar-section-header">
+        <span class="nav-label" data-i18n="nav.projects">Portfolio</span>
+        <button class="icon-btn" id="new-project-btn" data-i18n-title="sidebar.new_project">+</button>
+      </div>
+      <div id="sidebar-projects"></div>
+    </div>
+    <div class="sidebar-footer">
+      <div id="sidebar-profile" class="sidebar-profile-card" onclick="Components.settingsModal()" title="My Profile — click to edit">
+        <div class="avatar avatar-sm" id="sb-profile-avatar" style="background:#4A90E2">?</div>
+        <div class="sb-profile-text">
+          <span id="sb-profile-name" class="sb-profile-name">Set your profile</span>
+          <span id="sb-profile-desg" class="sb-profile-desg">Click Settings to configure</span>
+        </div>
+      </div>
+      <button class="sidebar-action" id="theme-toggle-btn">🌙 <span id="theme-toggle-text" data-i18n="sidebar.dark_mode">Dark Mode</span></button>
+      <button class="sidebar-action" id="logout-btn">🚪 <span data-i18n="sidebar.logout">Logout</span></button>
+      <div class="sidebar-brand-credit">
+        Designed & Developed by<br>
+        <strong>mv-1461</strong><br>
+        <span class="sbc-heart">With Care ❤️</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ─────────────────────────────── -->
+  <main id="main-content">
+    <header id="top-bar">
+      <div class="top-bar-left">
+        <button id="sidebar-toggle" class="icon-btn" onclick="toggleSidebar()" aria-label="Toggle sidebar">☰</button>
+        <h1 id="view-title">Projects</h1>
+      </div>
+      <div class="top-bar-center">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search tasks..." aria-label="Search tasks">
+          <button id="search-clear" class="search-clear hidden">✕</button>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div id="filter-chips"></div>
+        <button class="btn btn-primary" id="new-task-btn" data-i18n="topbar.new_task">+ New Task</button>
+        <div id="save-indicator" class="save-indicator hidden" data-i18n="topbar.saved">Saved ✓</div>
+      </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div id="filter-bar">
+      <div class="filter-bar-inner">
+        <select id="filter-project" class="filter-select">
+          <option value="" data-i18n="filter.all_projects">All Projects</option>
+        </select>
+        <select id="filter-status" class="filter-select">
+          <option value="" data-i18n="filter.all_statuses">All Statuses</option>
+          <option value="todo" data-i18n="status.todo">INQUIRY</option>
+          <option value="in_progress" data-i18n="status.in_progress">PRODUCTION</option>
+          <option value="review" data-i18n="status.review">REVIEW</option>
+          <option value="done" data-i18n="status.done">SHIPMENT</option>
+          <option value="blocked" data-i18n="status.blocked">DONE</option>
+        </select>
+        <select id="filter-priority" class="filter-select">
+          <option value="" data-i18n="filter.all_priorities">All Priorities</option>
+          <option value="critical" data-i18n="priority.critical">Critical</option>
+          <option value="high" data-i18n="priority.high">High</option>
+          <option value="medium" data-i18n="priority.medium">Medium</option>
+          <option value="low" data-i18n="priority.low">Low</option>
+        </select>
+        <select id="filter-assignee" class="filter-select">
+          <option value="" data-i18n="filter.all_members">All Members</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="clear-filters-btn" data-i18n="filter.clear">Clear Filters</button>
+      </div>
+    </div>
+
+    <!-- ⭐ TABS CONTAINER (für Chrome-Style Tabs) -->
+    <div id="tabs-container" style="display: none; position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 4px 8px 0 8px;">
+      <!-- Tabs werden hier von TaskTabs eingefügt -->
+    </div>
+
+    <!-- ⭐ VIEW CONTAINER (Kanban + Task-Inhalt) -->
+    <div id="view-container"></div>
+  </main>
+
+  <!-- ── Detail Panel ──────────────────────────────── -->
+  <aside id="detail-panel" class="hidden">
+    <div class="detail-panel-header">
+      <h2 class="detail-panel-title" data-i18n="detail.title">Task Detail</h2>
+      <button class="icon-btn" id="close-detail-btn">✕</button>
+    </div>
+    <div id="detail-content"></div>
+  </aside>
+</div>
+
+<!-- ── Modals ───────────────────────────────────────── -->
+<div id="modal-overlay" class="hidden" onclick="Components.handleOverlayClick(event)">
+  <div id="modal-container" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" onclick="Components.closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ── Toast Container ─────────────────────────────── -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ⭐ LOGIN MODAL -->
+<div id="login-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1001; align-items: center; justify-content: center;">
+  <div style="background: var(--surface); border-radius: 12px; padding: 24px; width: 320px; max-width: 90%;">
+    <h3 style="margin-bottom: 16px;">🔐 Login / Registrierung</h3>
+    <div id="login-error" style="color: #EF4444; font-size: 0.8rem; margin-bottom: 12px;"></div>
+    <input type="email" id="login-email" placeholder="E-Mail" style="width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text);">
+    <input type="password" id="login-password" placeholder="Passwort" style="width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text);">
+    <div style="display: flex; gap: 12px; justify-content: space-between;">
+      <button id="login-btn" class="btn btn-primary" style="flex: 1;">Login</button>
+      <button id="signup-btn" class="btn btn-ghost" style="flex: 1;">Registrieren</button>
+      <button id="close-login-modal" class="btn btn-ghost">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Context Menu ────────────────────────────────── -->
+<div id="context-menu" class="hidden">
+  <div id="context-menu-items"></div>
+</div>
+
+<!-- Hidden file input for JSON import -->
+<input type="file" id="file-import" accept=".json" style="display:none">
+
+<!-- ════════════════════════════════════════════════════════════
+     SKRIPTE – RICHTIGE REIHENFOLGE
+     ════════════════════════════════════════════════════════════ -->
+
+<!-- 1. Supabase SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- 2. Supabase Client & Config -->
+<script src="js/supabase.js"></script>
+<script src="js/config.js"></script>
+
+<!-- 3. Utils & Helpers -->
+<script src="js/utils/i18n.js"></script>
+<script src="js/utils/id.js"></script>
+<script src="js/utils/format.js"></script>
+<script src="js/utils/helpers.js"></script>
+
+<!-- 4. Storage (IndexedDB) -->
+<script src="js/storage/db.js"></script>
+
+<!-- 5. ⭐ MODULES (tasks.js VOR allem anderen!) -->
+<script src="js/modules/projects.js"></script>
+<script src="js/modules/tasks.js"></script>      <!-- ⭐ tasks.js zuerst -->
+<script src="js/modules/teams.js"></script>
+<script src="js/modules/filters.js"></script>
+<script src="js/modules/report.js"></script>
+<script src="js/modules/currency.js"></script>
+
+<!-- 6. ⭐ UI KOMPONENTEN (brauchen Tasks) -->
+<script src="js/ui/components.js"></script>
+<script src="js/ui/auth.js"></script>
+<script src="js/ui/detailModal.js"></script>     <!-- ⭐ detailModal.js -->
+<script src="js/ui/render.js"></script>         <!-- ⭐ render.js -->
+<script src="js/ui/events.js"></script>
+
+<!-- 7. ⭐ VIEWS (brauchen Tasks und Render) -->
+<script src="js/views/kanban.js"></script>
+<script src="js/views/taskTabs.js"></script>    <!-- ⭐ taskTabs.js -->
+<script src="js/views/calendar.js"></script>
+<script src="js/views/eisenhower.js"></script>
+<script src="js/views/dashboard.js"></script>
+<script src="js/views/financials.js"></script>
+<script src="js/views/documents.js"></script>
+<script src="js/views/admin.js"></script>
+
+<!-- 8. Realtime & App -->
+<script src="js/realtime.js"></script>
+<script src="js/app.js"></script>
+
+<!-- ════════════════════════════════════════════════════════════
+     MOBILE SIDEBAR TOGGLE SCRIPT
+     ════════════════════════════════════════════════════════════ -->
+<script>
+  (function() {
+    'use strict';
+    
+    // ─── Sidebar Toggle ───
+    window.toggleSidebar = function() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar) {
+        sidebar.classList.toggle('mobile-open');
+      }
+      if (overlay) {
+        overlay.classList.toggle('active');
+      }
+    };
+    
+    // ─── Sidebar schließen bei ESC ───
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const sidebar = document.getElementById('sidebar');
+        if (sidebar && sidebar.classList.contains('mobile-open')) {
+          window.toggleSidebar();
+        }
+      }
+    });
+    
+    // ─── Sidebar schließen bei resize auf Desktop ───
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', function() {
+      const currentWidth = window.innerWidth;
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      
+      // Wenn von Mobile auf Desktop gewechselt wird, Sidebar schließen
+      if (lastWidth <= 768 && currentWidth > 768) {
+        if (sidebar) {
+          sidebar.classList.remove('mobile-open');
+        }
+        if (overlay) {
+          overlay.classList.remove('active');
+        }
+      }
+      lastWidth = currentWidth;
+    });
+    
+    // ─── Klick außerhalb der Sidebar schließt sie ───
+    document.addEventListener('click', function(e) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      
+      if (!sidebar || !sidebar.classList.contains('mobile-open')) return;
+      
+      const isSidebar = sidebar.contains(e.target);
+      const isToggle = toggleBtn && toggleBtn.contains(e.target);
+      
+      if (!isSidebar && !isToggle) {
+        sidebar.classList.remove('mobile-open');
+        if (overlay) {
+          overlay.classList.remove('active');
+        }
+      }
+    });
+    
+    console.log('✅ Mobile Sidebar Toggle initialisiert');
+  })();
+</script>
+
+</body>
+</html>

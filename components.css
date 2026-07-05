@@ -1,0 +1,3047 @@
+/* components.css — all UI components: buttons, cards, forms, modals, views */
+
+/* ── Buttons ───────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.87rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary  { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-ghost    { background: transparent; color: var(--text-2); border-color: var(--border); }
+.btn-ghost:hover   { background: var(--bg); }
+.btn-danger   { background: var(--danger); color: #fff; }
+.btn-danger:hover  { background: #DC2626; }
+.btn-sm { padding: 4px 10px; font-size: 0.8rem; }
+.btn-full { width: 100%; justify-content: center; }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.icon-btn:hover { background: rgba(255,255,255,0.15); color: #fff; }
+#top-bar .icon-btn,
+#detail-panel .icon-btn,
+.detail-actions .icon-btn,
+.tl-row .icon-btn {
+  color: var(--text-3);
+}
+#top-bar .icon-btn:hover,
+#detail-panel .icon-btn:hover { background: var(--bg); color: var(--text); }
+.danger-hover:hover { color: var(--danger) !important; }
+
+/* ── Badges ────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.label-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  background: var(--surface2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* ── Avatars ───────────────────────────────────────────── */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.avatar-sm { width: 24px; height: 24px; font-size: 10px; }
+.avatar-md { width: 32px; height: 32px; font-size: 12px; }
+.avatar-lg { width: 40px; height: 40px; font-size: 16px; }
+
+/* ── Progress ring ─────────────────────────────────────── */
+.progress-ring { overflow: visible; }
+
+/* ── Toast notifications ───────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  border-left: 4px solid var(--info);
+  font-size: 0.88rem;
+  min-width: 240px;
+  max-width: 380px;
+  pointer-events: all;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 250ms, transform 250ms;
+}
+.toast.show { opacity: 1; transform: translateX(0); }
+.toast-success { border-left-color: var(--success); }
+.toast-error   { border-left-color: var(--danger); }
+.toast-warning { border-left-color: var(--warning); }
+.toast-info    { border-left-color: var(--info); }
+.toast-icon    { font-size: 0.9rem; }
+.toast-msg     { flex: 1; color: var(--text); }
+.toast-close   { background: none; border: none; color: var(--text-3); font-size: 0.8rem; cursor: pointer; }
+
+/* ── Modal ─────────────────────────────────────────────── */
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+#modal-overlay.hidden { display: none; }
+#modal-container {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 1400px !important;
+  width: 95% !important;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.modal-header h2 { font-size: 1rem; font-weight: 700; }
+.modal-header .icon-btn { color: var(--text-3); }
+.modal-header .icon-btn:hover { background: var(--bg); color: var(--text); }
+#modal-body {
+  overflow-y: auto;
+  padding: 20px;
+  flex: 1;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  flex-wrap: wrap;
+}
+.modal-actions .btn-danger { margin-right: auto; }
+body.modal-open { overflow: hidden; }
+
+/* ── Forms ─────────────────────────────────────────────── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group.full { grid-column: 1/-1; }
+.form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-2); }
+.form-input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  transition: border-color var(--transition);
+}
+.form-input:focus  { outline: none; border-color: var(--accent); }
+textarea.form-input { resize: vertical; min-height: 72px; }
+select.form-input[multiple] { resize: vertical; }
+.form-section { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 8px; }
+.form-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.form-section-header label { font-size: 0.8rem; font-weight: 600; color: var(--text-2); }
+
+.subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.subtask-cb { flex-shrink: 0; cursor: pointer; }
+.subtask-title-input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-size: 0.85rem;
+}
+.subtask-title-input:focus { outline: none; border-color: var(--accent); }
+
+.comments-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.comment-item  { display: flex; gap: 10px; align-items: flex-start; }
+.comment-body  { flex: 1; }
+.comment-body strong { font-size: 0.82rem; }
+.comment-body .comment-time { font-size: 0.75rem; color: var(--text-3); margin-left: 6px; }
+.comment-body p { font-size: 0.85rem; margin-top: 2px; }
+.comment-input-row { display: flex; gap: 8px; }
+.comment-input-row input { flex: 1; }
+
+.color-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.color-dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.color-dot:hover   { transform: scale(1.2); }
+.color-dot.selected { border-color: var(--text); transform: scale(1.15); }
+
+.settings-form { display: flex; flex-direction: column; gap: 0; }
+.settings-section { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.settings-section:last-child { border-bottom: none; }
+.settings-section h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; }
+.settings-note { font-size: 0.82rem; color: var(--text-3); margin-bottom: 10px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; font-size: 0.88rem; cursor: pointer; }
+.danger-zone h3 { color: var(--danger); }
+
+.confirm-body p { font-size: 0.92rem; margin-bottom: 16px; color: var(--text-2); }
+
+/* ── Context menu ──────────────────────────────────────── */
+#context-menu {
+  position: fixed;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  z-index: 500;
+  min-width: 160px;
+  overflow: hidden;
+}
+#context-menu.hidden { display: none; }
+.ctx-item {
+  padding: 9px 14px;
+  font-size: 0.87rem;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: background var(--transition);
+}
+.ctx-item:hover { background: var(--bg); }
+.ctx-item.danger { color: var(--danger); }
+
+/* ── Sidebar ───────────────────────────────────────────── */
+.sidebar-proj {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  transition: background var(--transition);
+}
+.sidebar-proj:hover,
+.sidebar-proj.active { background: rgba(255,255,255,0.12); color: #fff; }
+.sb-proj-dot   { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sb-proj-name  { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-proj-pct   { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+.sb-empty      { font-size: 0.8rem; color: rgba(255,255,255,0.4); padding: 4px 6px; }
+
+.sidebar-member {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  transition: background var(--transition);
+}
+.sidebar-member:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.sb-member-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-member-role { font-size: 0.75rem; color: rgba(255,255,255,0.4); white-space: nowrap; }
+
+.sidebar-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 6px;
+}
+.sidebar-profile-card:hover { background: rgba(255,255,255,0.1); }
+.sb-profile-text { flex: 1; min-width: 0; }
+.sb-profile-name {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-profile-desg {
+  display: block;
+  font-size: 0.71rem;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+#app.sidebar-collapsed .sb-profile-text { display: none; }
+#app.sidebar-collapsed .sidebar-profile-card { justify-content: center; padding: 8px 0; }
+
+.sidebar-brand-credit {
+  margin-top: 4px;
+  padding: 10px 12px 8px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.69rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.38);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.sidebar-brand-credit strong {
+  display: block;
+  color: rgba(255,255,255,0.62);
+  font-weight: 700;
+  font-size: 0.73rem;
+  letter-spacing: 0.02em;
+}
+.sbc-heart {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.7rem;
+}
+#app.sidebar-collapsed .sidebar-brand-credit { display: none; }
+
+/* ============================================
+   KANBAN BOARD - KORREKTE ANSICHT
+   ============================================ */
+
+.kanban-board {
+  display: flex;
+  gap: 12px;
+  height: calc(100vh - var(--topbar-h) - var(--filterbar-h) - 32px);
+  min-height: 400px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.kanban-column {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  min-width: 280px;
+  width: 280px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.kanban-col-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.col-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.col-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.col-count {
+  background: var(--surface2);
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  color: var(--text-3);
+  font-weight: 600;
+}
+
+.kanban-cards {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kanban-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: var(--shadow);
+  cursor: grab;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.kanban-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.kanban-card.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+  cursor: grabbing;
+}
+
+.card-project-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 4px;
+  padding-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.card-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.card-subtask-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 2px;
+  overflow: hidden;
+}
+
+.subtask-bar-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 2px;
+}
+
+.subtask-frac {
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.priority-pip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card-due {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  flex: 1;
+}
+
+.card-avatars {
+  display: flex;
+  gap: -4px;
+}
+
+.card-avatars .avatar {
+  border: 2px solid white;
+  margin-left: -4px;
+}
+
+.card-avatars .avatar:first-child {
+  margin-left: 0;
+}
+
+/* ============================================
+   TASK DETAIL MODAL - SORTIERTE 3-SPALTEN
+   ============================================ */
+
+.task-detail-modal {
+  padding: 0 4px;
+}
+
+.detail-header {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.detail-title-input {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  flex: 2;
+}
+
+.detail-title-input:focus { outline: none; border-color: var(--accent); }
+
+.detail-badges {
+  display: flex;
+  gap: 10px;
+}
+
+.badge-select {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.detail-project-desc {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.detail-project-select {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.detail-description-textarea {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+  resize: vertical;
+  font-family: inherit;
+}
+
+.detail-description-textarea:focus { outline: none; border-color: var(--accent); }
+
+.detail-three-columns {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 0.9fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-col-subtasks,
+.detail-col-meta,
+.detail-col-attachments {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-2);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.section-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.subtasks-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.detail-subtask-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-subtask-item:last-child { border-bottom: none; }
+
+.detail-subtask-cb {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.detail-subtask-nr {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.detail-subtask-input {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 6px;
+}
+
+.detail-subtask-input:hover { border-color: var(--border); background: var(--surface); }
+.detail-subtask-input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+
+.meta-field {
+  margin-bottom: 14px;
+}
+
+.meta-field:last-child { margin-bottom: 0; }
+
+.meta-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-3);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.meta-input {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.meta-input:focus { outline: none; border-color: var(--accent); }
+
+#task-assignees {
+  min-height: 80px;
+}
+
+.attachments-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.attachment-item-compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--surface);
+  border-radius: 6px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+}
+
+.attachment-item-compact:last-child { margin-bottom: 0; }
+
+.attachment-icon { font-size: 0.8rem; flex-shrink: 0; }
+.attachment-name-compact {
+  flex: 1;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.attachment-size-compact {
+  font-size: 0.65rem;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.btn-add-attachment {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.btn-add-attachment:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-icon-small {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--text-3);
+  padding: 0 4px;
+}
+
+.btn-icon-small:hover { color: var(--accent); }
+
+.detail-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.action-right { display: flex; gap: 12px; }
+
+.btn-action {
+  padding: 8px 22px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-delete { background: var(--danger); color: white; }
+.btn-delete:hover { background: #DC2626; }
+
+.btn-cancel {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-2);
+}
+.btn-cancel:hover { background: var(--bg); }
+
+.btn-save {
+  background: var(--primary);
+  color: white;
+}
+.btn-save:hover { background: var(--primary-hover); }
+
+.detail-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 0.65rem;
+  color: var(--text-3);
+  border-top: 1px solid var(--border);
+}
+
+.detail-empty {
+  color: var(--text-3);
+  font-style: italic;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.text-danger {
+  color: #EF4444 !important;
+  font-weight: 600;
+}
+
+/* Avatar upload */
+.avatar-upload-circle {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.avatar-upload-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0;
+  transition: opacity 0.18s;
+  pointer-events: none;
+}
+.avatar-upload-circle:hover .avatar-upload-overlay { opacity: 1; }
+.avatar-img-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.profile-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--primary-light);
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-light);
+}
+.profile-preview-av { flex-shrink: 0; }
+.profile-preview-info { flex: 1; min-width: 0; }
+.profile-preview-name { font-size: 1rem; font-weight: 700; color: var(--text); }
+.profile-preview-desg { font-size: 0.82rem; color: var(--text-3); margin-top: 3px; }
+
+/* ============================================
+   DATEI-VORSCHAU IM MODAL
+   ============================================ */
+
+.attachments-list-with-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attachment-item-with-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  transition: all 0.2s;
+}
+
+.attachment-item-with-preview:hover {
+  background: var(--bg);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Bild-Vorschau */
+.file-preview-image {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.preview-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-zoom-icon {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.file-preview-image:hover .preview-zoom-icon {
+  opacity: 1;
+}
+
+/* PDF Vorschau */
+.file-preview-pdf {
+  width: 50px;
+  height: 50px;
+  background: #FF5252;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.file-preview-pdf:hover {
+  transform: scale(1.05);
+}
+
+.pdf-icon {
+  font-size: 1.5rem;
+}
+
+.file-preview-pdf span:last-child {
+  font-size: 0.6rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* Word Vorschau */
+.file-preview-doc {
+  width: 50px;
+  height: 50px;
+  background: #2B5797;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.doc-icon {
+  font-size: 1.5rem;
+}
+
+.file-preview-doc span:last-child {
+  font-size: 0.6rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* Excel Vorschau */
+.file-preview-xls {
+  width: 50px;
+  height: 50px;
+  background: #217346;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.xls-icon {
+  font-size: 1.5rem;
+}
+
+.file-preview-xls span:last-child {
+  font-size: 0.6rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* TXT Vorschau */
+.file-preview-txt {
+  width: 50px;
+  height: 50px;
+  background: #607D8B;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.txt-icon {
+  font-size: 1.5rem;
+}
+
+.file-preview-txt span:last-child {
+  font-size: 0.6rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* Standard Vorschau */
+.file-preview-default {
+  width: 50px;
+  height: 50px;
+  background: #9E9E9E;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.default-icon {
+  font-size: 1.5rem;
+}
+
+.file-preview-default span:last-child {
+  font-size: 0.6rem;
+  color: white;
+  font-weight: bold;
+}
+
+/* Attachment Info */
+.attachment-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.attachment-name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.attachment-size {
+  font-size: 0.65rem;
+  color: var(--text-3);
+}
+
+.attachment-buttons {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.attachment-buttons .icon-btn {
+  width: 26px;
+  height: 26px;
+  font-size: 0.7rem;
+}
+/* ============================================
+   DATEI-VORSCHAU MODAL
+   ============================================ */
+
+/* Attachment Liste mit Vorschau-Buttons */
+.attachments-list-with-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attachment-item-with-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.attachment-preview-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attachment-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.attachment-name {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-size {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.attachment-buttons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.attachment-buttons .icon-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+
+.preview-btn {
+  background: var(--primary-light);
+}
+
+.preview-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Vorschau Modal */
+.preview-modal {
+  min-width: 600px;
+  max-width: 900px;
+  width: 90%;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.preview-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.preview-body {
+  min-height: 400px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Bild-Vorschau */
+.preview-image-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.preview-full-image {
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* PDF-Vorschau */
+.preview-pdf-container {
+  width: 100%;
+  height: 60vh;
+}
+
+.preview-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Text-Vorschau */
+.preview-text-container {
+  background: var(--bg-2);
+  border-radius: 8px;
+  padding: 16px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.preview-text-content {
+  margin: 0;
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: var(--text-2);
+}
+
+/* Nicht verfügbare Vorschau */
+.preview-unavailable {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.preview-icon-large {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.preview-unavailable p {
+  margin: 8px 0;
+  color: var(--text-3);
+}
+
+.btn-add-attachment {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.btn-add-attachment:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================
+   DATEI-VORSCHAU MODAL
+   ============================================ */
+
+.attachments-list-with-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attachment-item-with-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.attachment-preview-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attachment-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.attachment-name {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-size {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.attachment-buttons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.attachment-buttons .icon-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+
+.preview-btn {
+  background: var(--primary-light);
+}
+
+.preview-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Vorschau Modal */
+.preview-modal {
+  min-width: 600px;
+  max-width: 900px;
+  width: 90%;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.preview-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.preview-body {
+  min-height: 400px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Bild-Vorschau */
+.preview-image-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.preview-full-image {
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* PDF-Vorschau */
+.preview-pdf-container {
+  width: 100%;
+  height: 60vh;
+}
+
+.preview-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Text-Vorschau */
+.preview-text-container {
+  background: var(--bg-2);
+  border-radius: 8px;
+  padding: 16px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.preview-text-content {
+  margin: 0;
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: var(--text-2);
+}
+
+/* Nicht verfügbare Vorschau */
+.preview-unavailable {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.preview-icon-large {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.preview-unavailable p {
+  margin: 8px 0;
+  color: var(--text-3);
+}
+
+.btn-add-attachment {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.btn-add-attachment:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================
+   DATEI-VORSCHAU MODAL
+   ============================================ */
+
+.attachments-list-with-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attachment-item-with-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.attachment-preview-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attachment-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.attachment-name {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-size {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.attachment-buttons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.attachment-buttons .icon-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+
+.preview-btn {
+  background: var(--primary-light);
+}
+
+.preview-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Vorschau Modal */
+.preview-modal {
+  min-width: 600px;
+  max-width: 900px;
+  width: 90%;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.preview-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.preview-body {
+  min-height: 400px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Bild-Vorschau */
+.preview-image-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.preview-full-image {
+  max-width: 100%;
+  max-height: 60vh;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* PDF-Vorschau */
+.preview-pdf-container {
+  width: 100%;
+  height: 60vh;
+}
+
+.preview-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Text-Vorschau */
+.preview-text-container {
+  background: var(--bg-2);
+  border-radius: 8px;
+  padding: 16px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.preview-text-content {
+  margin: 0;
+  font-family: monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: var(--text-2);
+}
+
+/* Nicht verfügbare Vorschau */
+.preview-unavailable {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.preview-icon-large {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.preview-unavailable p {
+  margin: 8px 0;
+  color: var(--text-3);
+}
+
+.btn-add-attachment {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.btn-add-attachment:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ============================================
+   GRÖSSERE DATEI-VORSCHAU
+   ============================================ */
+
+/* Größeres Vorschau-Modal */
+.preview-modal-large {
+  min-width: 85vw !important;
+  max-width: 95vw !important;
+  width: 90vw !important;
+}
+
+.preview-modal-large .preview-body {
+  min-height: 85vh;
+  max-height: 85vh;
+}
+
+/* PDF-Viewer ohne Toolbar, volle Breite */
+.preview-pdf-container {
+  width: 100%;
+  height: 85vh;
+}
+
+.preview-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Bild-Vorschau - vergrößert */
+.preview-image-container {
+  text-align: center;
+  padding: 10px;
+  height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-full-image {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Text-Vorschau - vergrößert */
+.preview-text-container {
+  background: var(--bg-2);
+  border-radius: 8px;
+  padding: 20px;
+  height: 85vh;
+  overflow: auto;
+}
+
+.preview-text-content {
+  margin: 0;
+  font-family: monospace;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* Attachment Bereich */
+.attachments-list-with-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attachment-item-with-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.attachment-preview-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.attachment-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.attachment-name {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment-size {
+  font-size: 0.7rem;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.attachment-buttons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.attachment-buttons .icon-btn {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+}
+
+.preview-btn {
+  background: var(--primary-light);
+}
+
+.preview-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* Preview Header */
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.preview-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.preview-body {
+  min-height: 400px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Nicht verfügbare Vorschau */
+.preview-unavailable {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.preview-icon-large {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.preview-unavailable p {
+  margin: 8px 0;
+  color: var(--text-3);
+}
+
+.btn-add-attachment {
+  width: 100%;
+  padding: 6px 10px;
+  margin-top: 8px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.btn-add-attachment:hover {
+  background: var(--bg);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Kompaktere Kanban-Karten */
+.kanban-card {
+  padding: 8px 10px !important;
+}
+
+.card-project-tag {
+  font-size: 0.6rem !important;
+}
+
+.card-title {
+  font-size: 0.8rem !important;
+  margin-bottom: 4px !important;
+}
+
+.card-footer {
+  margin-top: 4px !important;
+}
+
+.card-labels {
+  margin-bottom: 4px !important;
+}
+
+.label-chip {
+  font-size: 0.55rem !important;
+  padding: 1px 4px !important;
+}
+/* ============================================
+   SIDEBAR - CARBON DESIGN
+   ============================================ */
+
+/* Dark Carbon Background für die Sidebar */
+#sidebar {
+  background: #1a1a1a !important;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    ) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.brand-name {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.brand-icon {
+  color: #888888 !important;
+}
+
+/* Navigation Items */
+.nav-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.2s ease !important;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-left: 3px solid #ffffff !important;
+}
+
+.nav-label {
+  color: rgba(255, 255, 255, 0.4) !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Sidebar Sections */
+.sidebar-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar-section-header .nav-label {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.sidebar-section-header .icon-btn {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.sidebar-section-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* Project Items */
+.sidebar-project-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar-project-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+.sidebar-project-dot {
+  opacity: 0.8 !important;
+}
+
+.sidebar-project-name {
+  color: inherit !important;
+}
+
+/* Member Items */
+.sidebar-member-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sidebar-member-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+/* Profile Card */
+.sidebar-profile-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.sidebar-profile-card:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sb-profile-name {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.sb-profile-desg {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Sidebar Actions (Buttons) */
+.sidebar-action {
+  color: rgba(255, 255, 255, 0.6) !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar-action:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* Brand Credit */
+.sidebar-brand-credit {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.sidebar-brand-credit strong {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sbc-heart {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Scrollbar für Sidebar */
+#sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+#sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   CARBON DESIGN - Komplett (Sidebar + Kanban Lanes)
+   ============================================ */
+
+/* 1. SIDEBAR - Carbon Background */
+#sidebar {
+  background: #1a1a1a !important;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 2px,
+      transparent 2px,
+      transparent 6px
+    ) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.brand-name {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.brand-icon {
+  color: #888888 !important;
+}
+
+/* Navigation Items */
+.nav-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.2s ease !important;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-left: 3px solid #ffffff !important;
+}
+
+.nav-label {
+  color: rgba(255, 255, 255, 0.4) !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Sidebar Sections */
+.sidebar-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar-section-header .nav-label {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.sidebar-section-header .icon-btn {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.sidebar-section-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* Project Items */
+.sidebar-project-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar-project-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+.sidebar-project-dot {
+  opacity: 0.8 !important;
+}
+
+/* Member Items */
+.sidebar-member-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sidebar-member-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+/* Profile Card */
+.sidebar-profile-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.sidebar-profile-card:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sb-profile-name {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.sb-profile-desg {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Sidebar Actions */
+.sidebar-action {
+  color: rgba(255, 255, 255, 0.6) !important;
+  transition: all 0.2s ease !important;
+}
+
+.sidebar-action:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* Brand Credit */
+.sidebar-brand-credit {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.sidebar-brand-credit strong {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.sbc-heart {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 2. KANBAN COLUMNS (Aufgaben-Lanes) - Carbon Design */
+.kanban-column {
+  background: #1e1e1e !important;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 6px
+    ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Column Header */
+.kanban-col-header {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.col-title {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.col-count {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.kanban-col-header .icon-btn {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.kanban-col-header .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+/* Kanban Cards */
+.kanban-card {
+  background: #252525 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+.kanban-card:hover {
+  background: #2a2a2a !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+}
+
+.card-project-tag {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.card-title {
+  color: #ffffff !important;
+}
+
+.card-labels .label-chip {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.card-subtask-bar {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.subtask-frac {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.card-due {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.text-danger {
+  color: #EF4444 !important;
+}
+
+/* Drop Zone */
+.kanban-cards.drag-over {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Scrollbar für Kanban Spalten */
+.kanban-cards::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kanban-cards::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.kanban-cards::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* 3. TOP BAR & FILTER BAR - Carbon Anpassung */
+#top-bar {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#view-title {
+  color: #ffffff !important;
+}
+
+.search-box input {
+  background: #252525 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.btn-primary {
+  background: #333333 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover {
+  background: #404040 !important;
+}
+
+/* Filter Bar */
+#filter-bar {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.filter-select {
+  background: #252525 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.filter-select option {
+  background: #252525 !important;
+  color: #ffffff !important;
+}
+
+/* Main Content Background */
+#main-content {
+  background: #121212 !important;
+}
+
+/* 4. MODAL - Carbon Design */
+#modal-container {
+  background: #1e1e1e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+.modal-header {
+  background: #252525 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.modal-header h2 {
+  color: #ffffff !important;
+}
+
+#modal-body {
+  background: #1e1e1e !important;
+}
+
+/* Form Inputs im Modal */
+.task-detail-modal input,
+.task-detail-modal select,
+.task-detail-modal textarea {
+  background: #2a2a2a !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.task-detail-modal input:focus,
+.task-detail-modal select:focus,
+.task-detail-modal textarea:focus {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  outline: none !important;
+}
+
+.task-detail-modal label {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Section Header im Modal */
+.section-header {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Subtasks im Modal */
+.detail-subtask-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.detail-subtask-input {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.detail-subtask-input:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Attachments im Modal */
+.attachment-item-with-preview {
+  background: #2a2a2a !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.attachment-name-full {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Buttons im Modal */
+.btn-action {
+  background: #333333 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.btn-action:hover {
+  background: #404040 !important;
+}
+
+.btn-delete {
+  background: #7f1a1a !important;
+  border: none !important;
+}
+
+.btn-delete:hover {
+  background: #991b1b !important;
+}
+
+.detail-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ============================================
+   SIDEBAR DOCUMENTS SECTION
+   ============================================ */
+
+/* Dokumente Container */
+.sidebar-documents {
+  margin-top: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.sidebar-documents::-webkit-scrollbar {
+  width: 3px;
+}
+
+.sidebar-documents::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-documents::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Ordner und Dateien Hover */
+.sidebar-doc-folder-header:hover,
+.sidebar-doc-file:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Ordner Icons */
+.sidebar-doc-icon {
+  font-size: 0.85rem;
+}
+
+.sidebar-doc-name {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Leerer Zustand */
+.sidebar-documents .sidebar-empty {
+  text-align: center;
+  padding: 12px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sidebar-documents .sidebar-empty:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+}
+/* Status & Priority Buttons in Kanban Cards */
+.status-badge,
+.priority-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: default;
+}
+
+/* Subtask Counter mit weißer Schrift */
+.card-subtask-count {
+  background: #333333 !important;
+  color: white !important;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* ── Sidebar Projekt Fortschrittsbalken ───────────────── */
+.sidebar-project-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: rgba(255,255,255,0.85);
+}
+
+.sidebar-project-item:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.sidebar-project-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sidebar-project-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-project-name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.sidebar-project-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-progress-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sidebar-progress-fill {
+  height: 100%;
+  background: #4A90E2;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.sidebar-project-pct {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.5);
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Sidebar collapsed state */
+#app.sidebar-collapsed .sidebar-project-info {
+  display: none;
+}
+
+#app.sidebar-collapsed .sidebar-project-item {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+#app.sidebar-collapsed .sidebar-project-dot {
+  width: 10px;
+  height: 10px;
+}
+
+/* ── Suchfeld Optimierung ──────────────────────────────── */
+.search-box {
+  border: none !important;
+  background: rgba(255,255,255,0.08) !important;
+  border-radius: 8px !important;
+  transition: background 0.2s ease;
+}
+
+.search-box:focus-within {
+  background: rgba(255,255,255,0.12) !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.search-box input {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.search-box input::placeholder {
+  color: rgba(255,255,255,0.35) !important;
+  font-weight: 400;
+}
+
+.search-box input:focus {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.search-icon {
+  color: rgba(255,255,255,0.4) !important;
+}
+
+.search-clear {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0 4px;
+}
+
+.search-clear:hover {
+  color: rgba(255,255,255,0.7);
+}
+/* ── Modal Spalten mit einheitlichem Grau ───────────────── */
+.task-detail-modal .subtask-row,
+.task-detail-modal .custom-shipping-field,
+.task-detail-modal .financial-custom-field {
+  background: transparent !important;
+}
+
+/* Erzwinge die graue Hintergrundfarbe für alle Spalten-Boxen im Modal */
+#modal-container .task-detail-modal [style*="background: var(--surface2)"],
+#modal-container .task-detail-modal [style*="background:var(--surface2)"] {
+  background: #2a2d3e !important;
+}
+
+/* Alternative: Direkte Definition für die Kästen */
+.modal-spalten-kasten {
+  background: #2a2d3e !important;
+  border-radius: 8px;
+  padding: 12px;
+}
+/* ── Comments Feld im Modal optimieren ───────────────── */
+#detail-comments {
+  font-size: 0.9rem !important;
+  color: #ffffff !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 10px 12px !important;
+  font-family: var(--font) !important;
+  resize: vertical !important;
+}
+
+#detail-comments:focus {
+  outline: none !important;
+  border-color: var(--accent) !important;
+}
+
+#detail-comments::placeholder {
+  color: var(--text-3) !important;
+  font-size: 0.85rem !important;
+}
+
+/* ============================================
+   NEW TASK BUTTON - GRÜN
+   ============================================ */
+
+#new-task-btn {
+  background-color: #22c55e !important;
+  border-color: #16a34a !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+#new-task-btn:hover {
+  background-color: #16a34a !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* ============================================
+   CARBON OPTIK - SPALTEN HINTERGRUND (KEIN BLAU)
+   ============================================ */
+
+/* Entfernt den blauen Hintergrund aus allen Spalten im Modal */
+#modal-body div[style*="background: #2a2d3e"],
+#modal-body div[style*="background:#2a2d3e"],
+#modal-body div[style*="background: #2a2d3e; border-radius: 8px; padding: 10px;"],
+#modal-body div[style*="background: #2a2d3e; border-radius: 8px; padding: 8px;"] {
+  background: #2a2a2a !important;
+  border: 1px solid #3a3a3a !important;
+}
+
+/* Subtasks Container */
+#modal-body div[style*="background: #2a2d3e; border-radius: 8px; padding: 10px;"] {
+  background: #2a2a2a !important;
+  border: 1px solid #3a3a3a !important;
+}
+
+/* Shipping Info Container */
+#modal-body div[style*="background: #2a2d3e; border-radius: 8px; padding: 8px;"] {
+  background: #2a2a2a !important;
+  border: 1px solid #3a3a3a !important;
+}
+
+/* Financials Container */
+#modal-body div[style*="background: #2a2d3e; border-radius: 8px; padding: 8px;"]:last-of-type {
+  background: #2a2a2a !important;
+  border: 1px solid #3a3a3a !important;
+}
+
+/* Alternativ: Alle Boxen mit border-radius 8px im Modal */
+#modal-body div[style*="border-radius: 8px"][style*="background"] {
+  background: #2a2a2a !important;
+  border: 1px solid #3a3a3a !important;
+}
+/* ============================================
+   SHIPPING INFO & FINANCIALS - GRÖSSER WIE SUBTASKS
+   ============================================ */
+
+/* Alle Inputs in Shipping Info und Financials - größer machen */
+#modal-body #detail-bl-number,
+#modal-body #detail-etd,
+#modal-body #detail-eta,
+#modal-body #detail-container-nr,
+#modal-body #detail-seal-nr,
+#modal-body #detail-weight,
+#modal-body #detail-status-select,
+#modal-body [id*="financial-"] {
+  font-size: 0.85rem !important;
+  padding: 8px 10px !important;
+  min-height: 34px !important;
+}
+
+/* Financials Inputs spezifisch */
+#modal-body [id*="financial-downpayment-amount"],
+#modal-body [id*="financial-downpayment-date"],
+#modal-body [id*="financial-finalpayment-amount"],
+#modal-body [id*="financial-finalpayment-date"],
+#modal-body [id*="financial-packaging-amount"],
+#modal-body [id*="financial-packaging-date"],
+#modal-body [id*="financial-shipping-amount"],
+#modal-body [id*="financial-shipping-date"],
+#modal-body [id*="financial-trail-amount"],
+#modal-body [id*="financial-trail-date"],
+#modal-body [id*="financial-warehouse-amount"],
+#modal-body [id*="financial-warehouse-date"] {
+  font-size: 0.85rem !important;
+  padding: 8px 10px !important;
+  min-height: 34px !important;
+}
+
+/* Shipping Info Labels ebenfalls größer */
+#modal-body #detail-bl-number,
+#modal-body #detail-etd,
+#modal-body #detail-eta,
+#modal-body #detail-container-nr,
+#modal-body #detail-seal-nr,
+#modal-body #detail-weight,
+#modal-body #detail-status-select {
+  font-size: 0.85rem !important;
+  padding: 8px 10px !important;
+}
+
+/* Subtasks Inputs bleiben gleich groß */
+.subtask-title-input {
+  font-size: 0.85rem !important;
+  padding: 8px 10px !important;
+}
+
+/* Alle Container Inhalte einheitlich */
+#modal-body div[style*="background: #2a2d3e"] input,
+#modal-body div[style*="background: #2a2d3e"] select,
+#modal-body div[style*="background: #2a2a2a"] input,
+#modal-body div[style*="background: #2a2a2a"] select {
+  font-size: 0.85rem !important;
+  padding: 8px 10px !important;
+}
+
+/* Financials Labels (Downpayment, Finalpayment etc.) - etwas größer */
+#modal-body div[style*="margin-bottom: 8px"] > div:first-child {
+  font-size: 0.7rem !important;
+}
+
+/* ============================================
+   MODAL SPALTENBREITEN - FINANCIALS MEHR PLATZ
+   ============================================ */
+
+/* Neue Spaltenaufteilung:
+   SUBTASKS: 30%
+   SHIPPING INFO: 15%
+   PAYMENT & FINANCIALS: 30%
+   DOCUMENTS: 25%
+*/
+
+#modal-body > div > div > div[style*="display: flex; gap: 16px; margin-bottom: 20px; align-items: stretch; flex-wrap: nowrap;"],
+#modal-body > div > div > div[style*="display: flex; gap: 16px; margin-bottom: 20px;"] {
+  flex-wrap: wrap !important;
+}
+
+/* Spalte 1: SUBTASKS - 30% */
+#modal-body > div > div > div[style*="display: flex"] > div:first-child {
+  flex: 0 0 30% !important;
+  min-width: 280px !important;
+}
+
+/* Spalte 2: SHIPPING INFO - 15% */
+#modal-body > div > div > div[style*="display: flex"] > div:nth-child(2) {
+  flex: 0 0 15% !important;
+  min-width: 140px !important;
+}
+
+/* Spalte 3: PAYMENT & FINANCIALS - 35% (mehr Platz) */
+#modal-body > div > div > div[style*="display: flex"] > div:nth-child(3) {
+  flex: 0 0 32% !important;
+  min-width: 260px !important;
+}
+
+/* Spalte 4: DOCUMENTS - 20% */
+#modal-body > div > div > div[style*="display: flex"] > div:nth-child(4) {
+  flex: 0 0 20% !important;
+  min-width: 240px !important;
+}
+
+/* Financials Grid innerhalb der Spalte - besser nutzen */
+.financials-grid,
+#modal-body div[style*="background: #2a2d3e; border-radius: 8px; padding: 8px;"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Jede Financials-Zeile untereinander (nicht nebeneinander) */
+#modal-body div[style*="margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border);"] {
+  display: block !important;
+  margin-bottom: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* Betrag und Datum untereinander bei Financials */
+#modal-body div[style*="display: flex; gap: 4px;"] {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+}
+
+#modal-body div[style*="display: flex; gap: 4px;"] input {
+  flex: 1 !important;
+}
+
+/* Für große Bildschirme (>=1400px) */
+@media (min-width: 1400px) {
+  #modal-body > div > div > div[style*="display: flex"] > div:first-child {
+    flex: 0 0 28% !important;  /* SUBTASKS */
+  }
+  #modal-body > div > div > div[style*="display: flex"] > div:nth-child(2) {
+    flex: 0 0 14% !important;  /* SHIPPING INFO */
+  }
+  #modal-body > div > div > div[style*="display: flex"] > div:nth-child(3) {
+    flex: 0 0 38% !important;  /* PAYMENT & FINANCIALS - mehr Platz */
+  }
+  #modal-body > div > div > div[style*="display: flex"] > div:nth-child(4) {
+    flex: 0 0 20% !important;  /* DOCUMENTS */
+  }
+}
+
+/* ── Kanban Karten: Weiße Schrift für Fälligkeitsdatum und Subtask-Fortschritt ── */
+
+/* Fälligkeitsdatum weiß machen */
+.kanban-card .card-due,
+.kanban-card .card-footer [style*="font-size: 0.7rem"] {
+  color: #ffffff !important;
+}
+
+/* Subtask-Fortschrittsanzeige (z.B. "2/10") weiß machen */
+.kanban-card .card-subtask-count,
+.kanban-card .subtask-frac,
+.kanban-card .kanban-card [style*="background: var(--surface2)"] {
+  color: #ffffff !important;
+}
+
+/* Falls der Fortschritt in einem Span mit bestimmter Klasse ist */
+.kanban-card span[style*="background: var(--surface2)"],
+.kanban-card span[style*="padding: 2px 8px"] {
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.15) !important;
+}
+
+/* Subtask-Bar bleibt grün, nur der Text daneben wird weiß */
+.kanban-card .subtask-frac {
+  color: #ffffff !important;
+}
+
+/* Falls die Fortschrittsanzeige in einem speziellen Container ist */
+.kanban-card .card-footer .subtask-count {
+  color: #ffffff !important;
+  background: rgba(255,255,255,0.2) !important;
+  border-radius: 12px;
+  padding: 2px 8px;
+}
+
+/* ── Kanban Karten: Fälligkeitsdatum WEISS und Fortschrittsanzeige OHNE grauen Hintergrund ── */
+
+/* Fälligkeitsdatum weiß machen (überschreibt das ausgegraute) */
+.kanban-card .card-due,
+.kanban-card [style*="font-size: 0.7rem"],
+.kanban-card .card-footer .card-due,
+.kanban-card div[style*="font-size: 0.7rem"] {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* Subtask-Fortschritt (2/10) - grauen Hintergrund entfernen, Text weiß */
+.kanban-card .subtask-frac,
+.kanban-card [style*="background: var(--surface2)"],
+.kanban-card span[style*="padding: 2px 8px"],
+.kanban-card .card-subtask-count {
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+}
+
+/* Falls der Fortschritt in einem Span mit background sitzt */
+.kanban-card span[style*="border-radius: 12px"] {
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+}
+
+/* Sicherheitshalber: Alle Texte in der Karte außer der Titel */
+.kanban-card div:not(.card-title) {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* ── CARBON OPTIK FÜR MODAL-EINGABEFELDER ── */
+
+/* Alle Inputs, Textareas, Selects im Modal - Carbon Style */
+#modal-container input,
+#modal-container textarea,
+#modal-container select,
+.task-detail-modal input,
+.task-detail-modal textarea,
+.task-detail-modal select,
+.detail-field input,
+.detail-field select,
+.detail-field textarea {
+  background: #1a1a1a !important;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 6px
+    ) !important;
+  border: 1px solid #3a3a3a !important;
+  color: #e0e0e0 !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Hover-Effekt */
+#modal-container input:hover,
+#modal-container textarea:hover,
+#modal-container select:hover,
+.task-detail-modal input:hover,
+.task-detail-modal textarea:hover,
+.task-detail-modal select:hover {
+  border-color: #5a5a5a !important;
+  background-color: #1e1e1e !important;
+}
+
+/* Focus-Effekt */
+#modal-container input:focus,
+#modal-container textarea:focus,
+#modal-container select:focus,
+.task-detail-modal input:focus,
+.task-detail-modal textarea:focus,
+.task-detail-modal select:focus {
+  outline: none !important;
+  border-color: #6b6b6b !important;
+  box-shadow: 0 0 0 2px rgba(100, 100, 100, 0.2) !important;
+  background-color: #222222 !important;
+}
+
+/* Datumsfelder speziell (Icon anpassen) */
+#modal-container input[type="date"]::-webkit-calendar-picker-indicator,
+.task-detail-modal input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6);
+  cursor: pointer;
+}
+
+#modal-container input[type="date"]::-webkit-calendar-picker-indicator:hover,
+.task-detail-modal input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  filter: invert(0.8);
+}
+
+/* Select Dropdown Pfeil anpassen */
+#modal-container select,
+.task-detail-modal select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px !important;
+}
+
+/* Placeholder Textfarbe */
+#modal-container input::placeholder,
+#modal-container textarea::placeholder,
+.task-detail-modal input::placeholder,
+.task-detail-modal textarea::placeholder {
+  color: #5a5a5a !important;
+  font-weight: 400 !important;
+}
+
+/* Zahlfelder (number) */
+#modal-container input[type="number"],
+.task-detail-modal input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+#modal-container input[type="number"]::-webkit-inner-spin-button,
+#modal-container input[type="number"]::-webkit-outer-spin-button,
+.task-detail-modal input[type="number"]::-webkit-inner-spin-button,
+.task-detail-modal input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+/* Währungs-Dropdowns speziell */
+#modal-container select[id*="currency"],
+.task-detail-modal select[id*="currency"] {
+  background-color: #1a1a1a !important;
+  font-weight: 600 !important;
+}
+
+/* Textareas speziell */
+#modal-container textarea,
+.task-detail-modal textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Disabled Felder (falls vorhanden) */
+#modal-container input:disabled,
+#modal-container select:disabled,
+#modal-container textarea:disabled,
+.task-detail-modal input:disabled,
+.task-detail-modal select:disabled,
+.task-detail-modal textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
